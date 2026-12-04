@@ -1,247 +1,144 @@
-# 🎭 FRONTEND - Sistema Web Teatro La Divine
+# La Divine — Frontend
 
-## 📌 Descripción del proyecto
+Aplicación web de página única (SPA) para la gestión de funciones teatrales, reservas y venta de entradas. Desarrollada en equipo en la asignatura Ingeniería de Software de la Universidad Católica del Norte durante el primer semestre de 2026, en un contexto de simulación profesional con un cliente.
 
-Interfaz de usuario (SPA) para el sistema de gestión del Teatro La Divine. Este módulo permite a clientes y administradores interactuar con la plataforma: iniciar sesión, registrarse, consultar la cartelera, reservar entradas, gestionar reservas y administrar usuarios.
+La aplicación dispone de vistas para clientes y administradores y consume la API REST de La Divine, desarrollada en ASP.NET Core.
 
-Proyecto desarrollado en el contexto de la asignatura **Ingeniería de Software**.
+## Funcionalidades
 
----
+| Área | Funcionalidad |
+| --- | --- |
+| Autenticación | Registro, inicio de sesión, cambio de contraseña y rutas protegidas |
+| Administración | Gestión de usuarios, habilitación y deshabilitación de cuentas |
+| Cartelera | Registro y consulta de funciones vigentes; filtros por nombre y fecha |
+| Reservas | Selección de asientos, consulta y cancelación de reservas |
+| Pagos | Vistas de pago y confirmación |
+| Reportes | Interfaz de consulta de reportes de ventas |
 
-## ⚙️ Cómo ejecutar el proyecto
+## Tecnologías
 
-1. Abre una terminal y posiciónate dentro de la carpeta `frontend`.
-2. Crea un archivo `.env` en la raíz del proyecto con la siguiente variable:
+- React 19 y TypeScript 6.
+- Vite 8 para desarrollo y compilación.
+- CSS y Tailwind CSS 4 (dependencia declarada).
+- React Router para navegación y protección de rutas.
+- Axios para comunicación HTTP y js-cookie para gestión de cookies.
+- ESLint para análisis estático de código.
 
+## Arquitectura y organización
+
+```text
+.
+├── public/                 # Recursos estáticos y capturas
+├── src/
+│   ├── assets/             # Imágenes y recursos gráficos
+│   ├── components/         # Vistas y componentes React
+│   ├── config/             # URL base de la API
+│   ├── interfaces/         # Tipos e interfaces TypeScript
+│   ├── services/           # Servicios HTTP
+│   ├── styles/             # Estilos de las vistas
+│   ├── App.tsx
+│   └── main.tsx
+├── package.json
+└── package-lock.json
 ```
-VITE_API_URL=http://localhost:5000/api
-```
 
-> ⚠️ Asegúrate de que el backend esté levantado y corriendo en el puerto indicado antes de iniciar el frontend.
+El servicio HTTP centralizado (`src/services/api.ts`) utiliza Axios, incorpora el token almacenado en una cookie mediante el encabezado Authorization Bearer y, ante una respuesta HTTP 401, elimina dicha cookie y redirige al usuario.
 
-3. Instala las dependencias de Node.js:
-```
-npm install
-```
+## Contribuciones personales
 
-4. Levanta el servidor de desarrollo de Vite:
-```
+Mi rol durante el proyecto académico fue líder de equipo y desarrollador de software. En este repositorio, mi contribución técnica identificada en el historial corresponde a la implementación de la interfaz del reporte de ventas y la participación en la integración del código. Mis principales aportes adicionales se encuentran en el repositorio del backend.
+
+Las funcionalidades generales de la plataforma corresponden al trabajo del equipo.
+
+## Instalación y ejecución local
+
+Se requiere Node.js compatible con la versión de Vite declarada, npm y un backend configurado en un entorno de desarrollo propio.
+
+Desde la raíz del repositorio:
+
+```bash
+npm ci
 npm run dev
 ```
 
-5. Abre tu navegador en la ruta que indique la consola (usualmente `http://localhost:5173`).
+Vite indica en la consola la dirección del servidor de desarrollo, normalmente `http://localhost:5173`.
 
----
+### Conexión con el backend
 
-## 🗺️ Rutas de la aplicación
+La versión actual utiliza `src/config/config.ts`, que define la URL base `http://localhost:5000/api`. Ajustar ese archivo si la API local utiliza otro puerto. La variable `VITE_API_URL` descrita en la documentación de las primeras iteraciones no es leída por la configuración actual mostrada.
 
-| Ruta | Acceso | Componente | Descripción |
-| :--- | :--- | :--- | :--- |
-| `/` | Público | `Login` | Redirige al login |
-| `/login` | Público | `Login` | Inicio de sesión |
-| `/register` | Público | `Register` | Registro de nuevo cliente |
-| `/dashboard/*` | Protegido | `Dashboard` | Panel principal (Admin y Cliente) |
+No conectar esta copia a la infraestructura original del proyecto sin autorización.
 
-> Las rutas públicas redirigen al dashboard si el usuario ya tiene sesión activa (`PublicRoute`).
-> Las rutas protegidas redirigen al login si no hay sesión activa (`ProtectedRoute`).
+### Otros comandos
 
----
+| Comando | Propósito |
+| --- | --- |
+| `npm run build` | Compilación TypeScript y Vite |
+| `npm run lint` | Análisis estático con ESLint |
+| `npm run preview` | Vista previa de la compilación |
 
-## 👑 Funcionalidades implementadas (Iteración 1)
+## Rutas documentadas
 
-### Administrador
-* **Gestión de Cuentas:** Visualización de todos los usuarios del sistema en una tabla dinámica (`UserManagement.tsx`).
-* **Búsqueda por Correo:** Herramienta para buscar cuentas específicas. Si el correo no existe, se despliega el mensaje correspondiente de la ERS.
-* **Habilitar y Deshabilitar:** Control de acceso de usuarios clientes. Los usuarios deshabilitados rebotan en el Login.
-* **Doble Confirmación:** Modal de seguridad (`ConfirmModal.tsx`) para evitar cambios de estado accidentales.
+| Ruta | Acceso | Componente |
+| --- | --- | --- |
+| `/` | Público | Login |
+| `/login` | Público | Login |
+| `/register` | Público | Register |
+| `/dashboard/*` | Protegido | Dashboard |
 
-### Usuario (Admin y Cliente)
-* **Cambiar Contraseña:** Formulario para actualizar la contraseña del usuario autenticado (`ChangePassword.tsx`).
+Las rutas públicas y protegidas utilizan `PublicRoute` y `ProtectedRoute` para gestionar las redirecciones según el estado de autenticación. Este cuadro procede de la documentación de las primeras iteraciones y no pretende enumerar todas las subrutas finales.
 
----
+## Vista previa
 
-## 🎟️ Funcionalidades implementadas (Iteración 2)
+Capturas históricas incluidas en el repositorio. No representan una ejecución nueva de esta copia.
 
-### Administrador
-* **Registrar Función (FUN-001):** Formulario para crear nuevas funciones en la cartelera con nombre, descripción, fecha/hora e imagen de portada opcional (`RegisterFunction.tsx`).
+### Inicio de sesión
 
-### Cliente
-* **Consultar Cartelera (FUN-002):** Listado de funciones vigentes con filtro por nombre y fecha (`Billboard.tsx`). Consume `BillboardServices.ts`.
-* **Reservar Entrada (FUN-003):** Mapa interactivo de asientos con diferenciación visual por estado y sección (`SeatMap.tsx`). Consume `ReservationService.ts`.
-* **Consultar Reservas (FUN-004):** Historial de reservas del usuario autenticado con estado y detalle de asientos (`MyReservations.tsx`).
+![Inicio de sesión](public/Login.png)
 
----
+### Panel principal
 
-## 🏗️ Tecnologías y Estructura
+![Panel principal](public/InicioDashboard.png)
 
-* **Librería principal:** React
-* **Lenguaje:** TypeScript (.tsx / .ts)
-* **Empaquetador:** Vite
-* **Estilos:** CSS Puro (Módulos / Variables globales)
-* **Enrutamiento:** React Router DOM
+### Registro de funciones
 
-Estructura de carpetas:
+![Registro de funciones](public/RegistrarFuncion.png)
 
-```
-frontend/
-│
-├── public/                  # Assets estáticos, favicon e imágenes de vista previa
-├── src/
-│   ├── assets/              # Imágenes y SVGs locales (ej: Logo)
-│   ├── components/          # Componentes de la aplicación
-│   │   ├── Billboard.tsx        # Cartelera de funciones (FUN-002)
-│   │   ├── ChangePassword.tsx   # Cambio de contraseña (USU-004)
-│   │   ├── ConfirmModal.tsx     # Modal de doble confirmación
-│   │   ├── Dashboard.tsx        # Panel principal con subrutas
-│   │   ├── Login.tsx            # Inicio de sesión (USU-001)
-│   │   ├── MyReservations.tsx   # Historial de reservas (FUN-004)
-│   │   ├── ProtectedRoute.tsx   # Guard para rutas privadas
-│   │   ├── PublicRoute.tsx      # Guard para rutas públicas
-│   │   ├── Register.tsx         # Registro de cliente (USU-002)
-│   │   ├── RegisterFunction.tsx # Registro de función (FUN-001)
-│   │   ├── SeatMap.tsx          # Mapa de asientos (FUN-003)
-│   │   └── UserManagement.tsx   # Gestión de usuarios (USU-003)
-│   ├── config/
-│   │   └── config.ts            # URL base de la API
-│   ├── interfaces/
-│   │   └── Login.types.ts       # Tipos e interfaces TypeScript
-│   ├── services/                # Consumo de la API del backend
-│   │   ├── api.ts               # Instancia base (axios / fetch)
-│   │   ├── AuthServices.ts      # Login, registro, cambio de contraseña
-│   │   ├── BillboardServices.ts # Consulta de cartelera
-│   │   ├── FunctionServices.ts  # Registro de funciones
-│   │   └── ReservationService.ts# Asientos y reservas
-│   ├── styles/                  # Archivos CSS por sección
-│   │   ├── dashboard.css
-│   │   ├── login.css
-│   │   └── register.css
-│   ├── App.tsx                  # Enrutador principal y rutas protegidas
-│   ├── App.css
-│   ├── main.tsx                 # Punto de entrada
-│   ├── index.css                # Variables y estilos base
-│   └── vite-env.d.ts
-└── package.json                 # Dependencias y scripts
-```
+### Consulta de reservas
 
----
+![Consulta de reservas](public/ConsultarReserva.png)
 
-## 🎨 Estándares de interfaz (UI)
+## Identidad visual y estándares
 
-Se utilizan los colores definidos en los requerimientos para mantener la identidad y estética del teatro:
+La documentación original establece la siguiente paleta de colores:
 
-* Primario: `#8B0000`
-* Secundario: `#C0A060`
-* Crítico: `#D64045`
-* Advertencia: `#E6C229`
-* Acento: `#F5F0E8`
+| Uso | Color |
+| --- | --- |
+| Primario | `#8B0000` |
+| Secundario | `#C0A060` |
+| Crítico | `#D64045` |
+| Advertencia | `#E6C229` |
+| Acento | `#F5F0E8` |
 
-Ejemplo de uso en CSS:
+Componentes e interfaces en PascalCase; funciones, variables y estados en camelCase. Código preferentemente en inglés y documentación en español.
 
-```css
-:root {
-  --primario: #8B0000;
-  --secundario: #C0A060;
-  --critico: #D64045;
-  --advertencia: #E6C229;
-  --acento: #F5F0E8;
-}
-```
+## Casos de prueba documentados
 
----
+| Caso | Resultado esperado documentado |
+| --- | --- |
+| Correo con formato inválido | Mensaje de error en el inicio de sesión |
+| Búsqueda de usuario inexistente | Mensaje de error |
+| Deshabilitación de usuario | Modal de confirmación |
+| Acceso sin sesión a `/dashboard` | Redirección al inicio de sesión |
+| Acceso a `/login` con sesión activa | Redirección al dashboard |
+| Fecha de función inválida (FUN-001) | Mensaje de error |
+| Cartelera sin funciones (FUN-002) | Mensaje de ausencia de funciones |
+| Filtro sin coincidencias (FUN-002) | Mensaje de ausencia de resultados |
+| Asiento ocupado (FUN-003) | Selección no disponible |
+| Consulta sin reservas (FUN-004) | Mensaje de ausencia de reservas |
 
-## 💻 Estándares de programación
+Son casos de prueba de la documentación original, no resultados de una nueva ejecución.
 
-### 🔹 Idioma
-* **Código Fuente:** En **Inglés** (componentes, hooks, variables, rutas).
-  > ⚠️ Se reconoce que existen algunos deslices puntuales en español dentro del código fuente (principalmente en nombres de funciones y variables de servicios), los cuales no afectan el funcionamiento del sistema y serán corregidos en futuras iteraciones.
-* **Documentación:** El README.md, documentación y comentarios en **Español**.
+## Sobre esta copia
 
-### 🔹 Nombres
-* Componentes React e Interfaces TS: PascalCase
-* Funciones, variables y estados: camelCase
-
----
-
-## 🧪 Casos de prueba Frontend
-
-| Caso | Entrada / Acción | Resultado esperado |
-| :--- | :--- | :--- |
-| Email inválido | Ingresar formato erróneo en Login | Borde rojo (#D64045) y mensaje de error |
-| Búsqueda vacía | Buscar un correo que no existe en BD | Mensaje de error en color #f56558 |
-| Deshabilitar usuario | Clic en botón Deshabilitar en tabla | Apertura del Modal de confirmación |
-| Redirección sin sesión | Entrar a /dashboard sin iniciar sesión | Redirección forzada a /login |
-| Redirección con sesión | Entrar a /login con sesión activa | Redirección forzada a /dashboard |
-| Fecha inválida en función | Ingresar fecha anterior a la actual (FUN-001) | Mensaje de error en color #f56558 |
-| Sin funciones disponibles | Cargar cartelera sin funciones vigentes (FUN-002) | Mensaje: "No hay funciones disponibles en este momento" |
-| Filtro sin resultados | Filtrar cartelera sin coincidencias (FUN-002) | Mensaje: "No se encontraron funciones con los criterios indicados" |
-| Asiento no disponible | Intentar seleccionar asiento ocupado (FUN-003) | Mensaje: "El asiento seleccionado no se encuentra disponible" |
-| Sin reservas | Consultar reservas sin historial (FUN-004) | Mensaje: "No hay reservas asociadas a su usuario" |
-
----
-
-## 🖼️ Vista Previa del Sistema
-
-<p align="center">
-  <img src="./public/Login.png" width="800" alt="Iniciar sesión"/>
-  <br>
-  <em>Figura 1: Iniciar sesión.</em>
-</p>
-
-<p align="center">
-  <img src="./public/Registrarse.png" width="400" alt="Registrarse"/>
-  <br>
-  <em>Figura 2: Registrarse.</em>
-</p>
-
-<p align="center">
-  <img src="./public/InicioDashboard.png" width="400" alt="Página principal"/>
-  <br>
-  <em>Figura 3: Página principal del sistema.</em>
-</p>
-
-<p align="center">
-  <img src="./public/ConsultarReservaVacio.png" width="400" alt="Consultar Reserva"/>
-  <br>
-  <em>Figura 4: Sección donde el usuario puede ver sus reservas hechas (Caso: Ninguna reserva hecha).</em>
-</p>
-
-<p align="center">
-  <img src="./public/ConsultarReserva.png" width="400" alt="Consultar Reserva"/>
-  <br>
-  <em>Figura 5: Sección donde el usuario puede ver sus reservas hechas.</em>
-</p>
-
-<p align="center">
-  <img src="./public/CambiarContrasenia.png" width="400" alt="Cambiar contraseña"/>
-  <br>
-  <em>Figura 6: Sección donde el usuario logueado puede cambiar su contraseña.</em>
-</p>
-
-## 👥 Funcionalidades de ADMIN
-
-<p align="center">
-  <img src="./public/GestionarUsuarios.png" width="400" alt="Gestionar usuarios"/>
-  <br>
-  <em>Figura 7: Vista de gestión de usuarios del administrador.</em>
-</p>
-
-<p align="center">
-  <img src="./public/RegistrarFuncion.png" width="400" alt="Gestionar usuarios"/>
-  <br>
-  <em>Figura 5: Vista de regitro de funciones para el sistema.</em>
-</p>
-
----
-
-## 👥 Integrantes
-
-* Martín Alejandro Solari Garrido
-* Daniel Antonio Días Vargas
-* Gianny Alfredo Paredes Araya
-* Juan José Gómez Vergara
-
----
-
-## 📌 Estado del proyecto
-✅ **Iteración 1 Finalizada** – Autenticación, registro y gestión de usuarios implementados.  
-✅ **Iteración 2 Finalizada** – Cartelera, mapa de asientos, reserva y consulta de reservas integrados.
+Proyecto académico colaborativo adaptado para portafolio, conservando la atribución colectiva en el historial Git. Se retiró del historial una captura que contenía datos personales. Se comprobó la correspondencia del contenido versionado de las 73 versiones originales, excepto la imagen retirada. Los identificadores de los commits afectados pueden diferir de los originales. La compilación, las pruebas y la ejecución de esta copia no han sido verificadas nuevamente.
